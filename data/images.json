@@ -107,12 +107,7 @@
   "monte-caseback-navy-leather": "digital recolour of the black-leather image (not a photo of this strap); removed from the site",
   "monte-caseback-green-leather": "digital recolour of the black-leather image (not a photo of this strap); removed from the site",
   "monte-caseback-cream-leather": "digital recolour of the black-leather image (not a photo of this strap); removed from the site",
-  "monte-caseback-white-leather": "digital recolour of the black-leather image (not a photo of this strap); removed from the site",
-  "monte-strap-brown-leather": "digital recolour of the black-leather image (not a photo of this strap); removed from the site",
-  "monte-strap-navy-leather": "digital recolour of the black-leather image (not a photo of this strap); removed from the site",
-  "monte-strap-green-leather": "digital recolour of the black-leather image (not a photo of this strap); removed from the site",
-  "monte-strap-cream-leather": "digital recolour of the black-leather image (not a photo of this strap); removed from the site",
-  "monte-strap-white-leather": "digital recolour of the black-leather image (not a photo of this strap); removed from the site"
+  "monte-caseback-white-leather": "digital recolour of the black-leather image (not a photo of this strap); removed from the site"
  },
  "studio_2026_11": {
   "note": "Studio images made with ChatGPT from the real reference photos, supplied by the owner on 2026-11-29 and normalised (centred, same case width, ivory background). Dial text copied from the AI output, not from the physical watch.",
@@ -128,7 +123,13 @@
    "monte-front-green-leather",
    "monte-front-navy-leather",
    "monte-front-white-leather",
-   "monte-side-black-leather"
+   "monte-side-black-leather",
+   "monte-strap-black-leather",
+   "monte-strap-brown-leather",
+   "monte-strap-cream-leather",
+   "monte-strap-green-leather",
+   "monte-strap-navy-leather",
+   "monte-strap-white-leather"
   ]
  }
 }

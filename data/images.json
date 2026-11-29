@@ -118,5 +118,17 @@
   "monte-front-white-leather": "digital recolour of the black-leather image (not a photo of this strap); removed from the site",
   "monte-caseback-white-leather": "digital recolour of the black-leather image (not a photo of this strap); removed from the site",
   "monte-strap-white-leather": "digital recolour of the black-leather image (not a photo of this strap); removed from the site"
+ },
+ "studio_2026_11": {
+  "note": "Studio images made with ChatGPT from the real reference photos, supplied by the owner on 2026-11-29 and normalised (centred, same case width, ivory background). Dial text copied from the AI output, not from the physical watch.",
+  "ids": [
+   "monte-front-black-leather",
+   "monte-front-bracelet-blue-hands",
+   "monte-side-black-leather",
+   "monte-clasp-black-leather",
+   "monte-dial-macro",
+   "lumi-front-blue-hands",
+   "lumi-dial-macro"
+  ]
  }
 }

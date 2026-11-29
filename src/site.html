@@ -487,6 +487,8 @@ html[lang="ar"] .steps3 li h3{font:700 21px/1.5 var(--ar)}
 .plate picture img,.plate>div img,.dial-plate img{border-radius:20px}
 .chapter{border-top:0}
 .stile .sp{border-radius:18px;border:0;box-shadow:inset 0 0 0 1px rgba(17,17,17,.08)}
+.stile .sp:not(.sw){background:#F4F1EA}
+.stile .sp:not(.sw) picture,.stile .sp:not(.sw) img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .stile .sp.sw{background:var(--paper)}
 @media(hover:hover){.stile:hover .sp{box-shadow:inset 0 0 0 2px var(--ink)}}
 /* questions */
@@ -847,11 +849,11 @@ html[lang="ar"] .d3 h3{font:700 22px/1.5 var(--arh)}
       sub:'Square steel case with visible screws, an ivory dial with Roman numerals and TIME IS MONEY in red, and a blue cabochon crown.',
       subAr:'هيكل مربع من الستيل ببراغي ظاهرة، وميناء عاجي بأرقام رومانية وعبارة TIME IS MONEY بالأحمر، وتاج يتوسطه حجر أزرق.',
       groups:[
-        // leather colours other than black have no photograph yet, so they are shown as a colour sample, never as an edited photo
+        // every leather colour has its own studio photograph (front of the watch + the strap on its own)
         { id:'strap', en:'Strap', ar:'السير', extra:true, opts:[ o('bracelet','Steel bracelet','سوار ستيل','linear-gradient(135deg,#e2e3e4,#9fa2a5)','monte-front-bracelet-blue-hands'),
-          o('black','Black leather','جلد أسود','#151515','monte-strap-black-leather'), o('brown','Cognac leather','جلد بني','#8a4a22'),
-          o('navy','Navy leather','جلد كحلي','#1d2f73'), o('green','Green leather','جلد أخضر','#1f4a32'),
-          o('cream','Ivory leather','جلد عاجي','#ece3cc'), o('white','White leather','جلد أبيض','#ffffff') ] },
+          o('black','Black leather','جلد أسود','#151515','monte-strap-black-leather'), o('brown','Cognac leather','جلد بني','#96481d','monte-strap-brown-leather'),
+          o('navy','Navy leather','جلد كحلي','#1b2d4a','monte-strap-navy-leather'), o('green','Green leather','جلد أخضر','#1f4a32','monte-strap-green-leather'),
+          o('cream','Ivory leather','جلد عاجي','#ece3cc','monte-strap-cream-leather'), o('white','White leather','جلد أبيض','#ffffff','monte-strap-white-leather') ] },
         { id:'hands', en:'Hands', ar:'العقارب', hint:['Blue hands pick up the blue crown; silver hands are quieter.','العقارب الزرقاء تتماشى مع التاج الأزرق، والفضية أهدأ.'],
           opts:[ o('blue','Blue','زرقاء','#2443a8'), o('silver','Polished silver','فضية لامعة','linear-gradient(135deg,#f0f0f0,#a8abae)') ] } ],
       card:'monte-front-black-leather', sketch:'monte-sketch-front',
@@ -861,7 +863,7 @@ html[lang="ar"] .d3 h3{font:700 22px/1.5 var(--arh)}
         const blue = s.hands === 'blue';
         if (s.strap === 'bracelet') return { front: `monte-front-bracelet-${s.hands}-hands`, side: null, back: null, clasp: null, macro: blue ? 'monte-dial-macro' : null };
         if (s.strap === 'black') return { front: blue ? 'monte-front-black-leather' : null, side: 'monte-side-black-leather', back: 'monte-caseback-black-leather', clasp: 'monte-clasp-black-leather', macro: blue ? 'monte-dial-macro' : null };
-        return { front: null, side: null, back: null, clasp: null, macro: blue ? 'monte-dial-macro' : null }; } },
+        return { front: blue ? `monte-front-${s.strap}-leather` : null, side: null, back: null, clasp: null, macro: blue ? 'monte-dial-macro' : null }; } },
     lumi: { line:['The smaller square, in light pink','المربع الأصغر، بالوردي الفاتح'], for:'women', scale:1, spec:{ crystal:['Sapphire','سافاير'], move:['Japanese automatic','حركة أوتوماتيكية يابانية'], case:['Stainless steel, integrated bracelet','ستيل، سوار مدمج'] },
       sub:'The smaller square: steel bracelet, ivory dial and TIME IS MONEY in light pink.', subAr:'المربع الأصغر: سوار ستيل، ميناء عاجي، وعبارة TIME IS MONEY بالوردي الفاتح.',
       groups:[ { id:'hands', en:'Hands', ar:'العقارب', opts:[ o('blue','Blue','زرقاء','#2443a8'), o('silver','Silver','فضية','linear-gradient(135deg,#f0f0f0,#a8abae)') ] } ],
@@ -961,7 +963,7 @@ html[lang="ar"] .d3 h3{font:700 22px/1.5 var(--arh)}
     document.querySelectorAll('[data-policy]').forEach(n => n.hidden = !DATA.policy); document.querySelectorAll('a[data-pol]').forEach(a => a.href = policyHref());
   }
   /* ---------- studio: one stage in the watch's own colour, live price; Continue opens the normal order view with the same build ---------- */
-  const CUT = new Set(['monte-front-bracelet-blue-hands','monte-front-bracelet-silver-hands','monte-front-black-leather','lumi-front-blue-hands','lumi-front-silver-hands','rayo-front-gold-ice-black','rayo-front-gold-navy-navy','rayo-front-silver-black-steel','rayo-front-silver-white-steel','rayo-front-silver-ice-steel','rayo-front-silver-white-bluehands-steel','bloom-front-pink','bloom-front-white','bloom-front-blue']);
+  const CUT = new Set(['monte-front-brown-leather','monte-front-navy-leather','monte-front-green-leather','monte-front-cream-leather','monte-front-white-leather','monte-front-bracelet-blue-hands','monte-front-bracelet-silver-hands','monte-front-black-leather','lumi-front-blue-hands','lumi-front-silver-hands','rayo-front-gold-ice-black','rayo-front-gold-navy-navy','rayo-front-silver-black-steel','rayo-front-silver-white-steel','rayo-front-silver-ice-steel','rayo-front-silver-white-bluehands-steel','bloom-front-pink','bloom-front-white','bloom-front-blue']);
   // background-removed photo: WebP with transparency, PNG for browsers without it
   const cutPic = (id, alt, lazy) => el('picture', {}, [ el('source', { type: 'image/webp', srcset: `${A}img/cut/${id}.webp` }), el('img', { src: `${A}img/cut/${id}.png`, alt, decoding: 'async', loading: lazy ? 'lazy' : 'eager' }) ]);
   const DOT = { monti: '#B3201C', lumi: '#e8b4bd', rayo: '#2b7fa8', bloom: '#e49a8e' };

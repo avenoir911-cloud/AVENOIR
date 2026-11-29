@@ -679,7 +679,7 @@ html[lang="ar"] .d3 h3{font:700 22px/1.5 var(--arh)}
   <!-- IV. straps -->
   <section class="chapter" id="straps" aria-labelledby="str-h">
     <div class="wrap">
-      <div class="ch-head"><span class="chno">IV</span><h2 id="str-h" data-t="str_h">Bracelet and straps.</h2><p data-t="str_p">Standard comes on the steel bracelet or black leather. You can add one second strap for <span class="num" data-extra>AED 149</span>.</p></div>
+      <div class="ch-head"><span class="label" data-t="str_k">Straps</span><h2 id="str-h" data-t="str_h">Bracelet and straps.</h2><p data-t="str_p">Standard comes on the steel bracelet or black leather. You can add one second strap for <span class="num" data-extra>AED 149</span>.</p></div>
       <div class="straprow" id="straprow"></div>
     </div>
   </section>
@@ -687,7 +687,7 @@ html[lang="ar"] .d3 h3{font:700 22px/1.5 var(--arh)}
   <!-- V. the collection, as an index -->
   <section class="chapter band" id="watches" aria-labelledby="coll-h">
     <div class="wrap">
-      <div class="ch-head"><span class="chno">V</span><h2 id="coll-h" data-t="coll_h">The collection</h2></div>
+      <div class="ch-head"><span class="label" data-t="coll_k">The collection</span><h2 id="coll-h" data-t="coll_h">The collection</h2></div>
       <div class="filters" role="group" aria-label="Filter">
         <button class="filter" type="button" data-f="all" aria-pressed="true" data-t="f_all">All</button>
         <button class="filter" type="button" data-f="men" aria-pressed="false" data-t="men">Men</button>
@@ -852,7 +852,7 @@ html[lang="ar"] .d3 h3{font:700 22px/1.5 var(--arh)}
   const SOLO = document.documentElement.classList.contains('solo');   // watch/<model>/ opened as its own page
   Object.assign(EN, { nav_build:'Build yours', st_kick:'Build yours', st_h:'Build your AVENOIR.', st_p:'Pick the watch, then the details. The price updates as you go.', st_1:'The watch', st_x:'Second strap', st_none:'None', st_total:'Total', st_go:'Order now', st_nophoto:'No photograph of this combination yet. The colour is shown as a sample.', st_incl:'Strap and UAE delivery included. Assembled in the UAE after you order.', st_h1:'Time is money.', mq:['Time is money.','Assembled in the UAE','Free UAE delivery','Four watches, each in its own colour'], how_k:'How it reaches you', how_h:'Three steps.', how1_h:'You choose', how1_p:'The watch and the strap, with the price in front of you.', how2_h:'We assemble it', how2_p:'In the UAE, after you order.', how3_h:'We deliver it', how3_p:'To your door anywhere in the UAE, free.', ns1:'Order received', ns2:'Assembled in the UAE', ns3:'We call you and deliver it' });
   Object.assign(AR, { nav_build:'صمّم ساعتك', st_kick:'صمّم ساعتك', st_h:'صمّم ساعتك من AVENOIR.', st_p:'اختر الساعة، ثم التفاصيل. السعر يتحدّث مع كل اختيار.', st_1:'الساعة', st_x:'سير ثانٍ', st_none:'بدون', st_total:'الإجمالي', st_go:'اطلب الآن', st_nophoto:'لا توجد صورة لهذا الاختيار بعد، واللون معروض كعيّنة.', st_incl:'السير والتوصيل داخل الإمارات ضمن السعر. تُجمَّع في الإمارات بعد طلبك.', st_h1:'الوقت، بتوقيع أحمر.', mq:['Time is money.','تُجمَّع في الإمارات','توصيل مجاني داخل الإمارات','أربع ساعات، كل وحدة بلونها'], how_k:'كيف توصلك', how_h:'ثلاث خطوات.', how1_h:'تختار', how1_p:'الساعة والسير، والسعر قدامك.', how2_h:'نجمّعها', how2_p:'في الإمارات، بعد طلبك.', how3_h:'نوصلها', how3_p:'لباب بيتك في أي إمارة، مجاناً.', ns1:'وصلنا طلبك', ns2:'التجميع في الإمارات', ns3:'نتصل فيك ونوصلها' });
-  Object.assign(EN, { det_k: 'MONTI, up close', det_h: 'The details.' }); Object.assign(AR, { det_k: 'مونتي عن قرب', det_h: 'التفاصيل.' });
+  Object.assign(EN, { det_k: 'MONTI, up close', det_h: 'The details.', str_k: 'Straps', coll_k: 'Four watches' }); Object.assign(AR, { det_k: 'مونتي عن قرب', det_h: 'التفاصيل.', str_k: 'السيور', coll_k: 'أربع ساعات' });
   const t = k => lang === 'ar' ? (AR[k] ?? EN[k] ?? '') : (EN[k] ?? '');
 
   /* only approved facts are published; anything null stays off the site until it is approved */

@@ -127,11 +127,16 @@ def jsonld(k, url):
                                            'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'AE'}}}}
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
 
+def website_ld():
+    # tells Google the site's name (shown above the result instead of the domain)
+    return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'AVENOIR', 'alternateName': ['AVENOIR Watches', 'avenoirlab'], 'url': SITE}, ensure_ascii=False) + '</script>'
+
 def page(out, A, H, page_key, url, robots):
     data = json.dumps({'catalog': cat_pub, 'img': img, 'specs': SPECS_PUB, 'policy': POLICY_READY or robots,
                        'meta': {'en': [meta_title(page_key), DESC[page_key][1].split(' · ')[0]], 'ar': [meta_title(page_key, 'ar'), DESC_AR[page_key]]}}, separators=(',', ':'), ensure_ascii=False)
     s = (tpl.replace('%%META%%', meta(page_key, url, robots)).replace('%%PRELOAD%%', preload(page_key, A)).replace('%%DATA%%', data)
             .replace('%%OPEN%%', page_key if page_key in M else '').replace('data-price="monti">AED 999<', f'data-price="monti">{price("monti")}<').replace('%%A%%', A).replace('%%H%%', H))
+    if page_key not in M and not robots: s = s.replace('</head>', website_ld() + '\n</head>', 1)
     if page_key in M:
         # a watch page is a page of its own: the product is the one <h1>, it is visible without JavaScript, and it is not a dialog
         s = s.replace('<html lang="en">', '<html lang="en" class="solo">', 1)

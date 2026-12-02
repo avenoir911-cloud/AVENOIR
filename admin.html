@@ -127,6 +127,7 @@ td input[type=number]{width:110px}
   <div class="in"><a class="logo" href="./">AVENOIR</a><div class="row"><span class="muted" id="who">لوحة الإدارة</span><button class="ghost small" id="logout">خروج</button></div></div>
   <nav class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-tab="orders">الطلبات</button>
+    <button role="tab" aria-selected="false" data-tab="callme">ناس تنتظر <span id="cmN"></span></button>
     <button role="tab" aria-selected="false" data-tab="products">المنتجات</button>
     <button role="tab" aria-selected="false" data-tab="shipping">الشحن والهدية</button>
     <button role="tab" aria-selected="false" data-tab="numbers">الأرقام</button>
@@ -156,6 +157,14 @@ td input[type=number]{width:110px}
       <label class="switch muted" style="font-size:13px;margin:4px 0 8px"><input type="checkbox" id="fTest"> إظهار طلبات التجربة</label>
       <p class="msg" id="ordersMsg"></p>
       <div class="list" id="orders"></div>
+    </section>
+
+    <!-- CALL ME -->
+    <section id="tab-callme" hidden>
+      <h1>ناس تنتظر</h1>
+      <p class="muted">ناس عجبتهم ساعة بس ما كانوا جاهزين يدفعون، وتركوا اسمهم ورقم الواتساب ووافقوا إنك تتواصل معهم بخصوص الساعة. ما ينرسل لهم شي تلقائي، أنت اللي تكلمهم.</p>
+      <p class="msg" id="cmMsg"></p>
+      <div class="list" id="callme"></div>
     </section>
 
     <!-- PRODUCTS -->
@@ -265,21 +274,52 @@ td input[type=number]{width:110px}
     return j;
   }
 
+  /* ---------- people waiting («let me call you») ---------- */
+  const MODEL_NAME = { monti: 'MONTI', lumi: 'LUMI', rayo: 'RAYO', bloom: 'BLOOM' };
+  function cmText(p) {
+    const w = MODEL_NAME[p.model] || '';
+    return p.lang === 'en'
+      ? 'Hello ' + p.name + ', this is AVENOIR. You asked us to get in touch about ' + (w ? 'the ' + w + ' watch' : 'our watches') + '. Any questions I can answer for you?'
+      : 'هلا ' + p.name + '، معك AVENOIR. طلبت نتواصل معك بخصوص ' + (w ? 'ساعة ' + w : 'ساعاتنا') + '. أي سؤال أقدر أساعدك فيه؟';
+  }
+  async function loadCallme() {
+    const box = $('callme');
+    try {
+      const { people = [] } = await call({ action: 'callme' });
+      const waiting = people.filter(p => !p.contacted_at).length;
+      $('cmN').textContent = waiting ? '(' + waiting + ')' : '';
+      $('cmMsg').className = 'msg'; $('cmMsg').textContent = people.length ? '' : 'لين الحين ما أحد ترك رقمه.';
+      box.replaceChildren(...people.map(p => {
+        const done = !!p.contacted_at;
+        const wa = link('واتساب (رسالة جاهزة)', 'https://wa.me/' + String(p.phone || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(cmText(p)));
+        const mark = el('button', { className: 'ghost small', textContent: done ? 'رجّعه للانتظار' : 'تم التواصل' });
+        mark.addEventListener('click', async () => { mark.disabled = true; try { await call({ action: 'callme_done', id: p.id, done: !done }); loadCallme(); } catch (e) { toast(e.message); mark.disabled = false; } });
+        return el('div', { className: 'card' }, [
+          el('div', { className: 'row between' }, [el('b', { textContent: p.name }), el('span', { className: 'pill', textContent: done ? 'تم التواصل' : 'ينتظر' })]),
+          el('div', { className: 'muted', textContent: [MODEL_NAME[p.model] || 'بدون ساعة محددة', fmtDate(p.created_at), p.lang === 'en' ? 'English' : 'عربي'].join(' · ') }),
+          el('div', { dir: 'ltr', style: 'text-align:right;margin:6px 0', textContent: p.phone }),
+          el('div', { className: 'row' }, [wa, mark]),
+        ]);
+      }));
+    } catch (e) { $('cmMsg').className = 'msg err'; $('cmMsg').textContent = e.message; }
+  }
+
   /* ---------- login + tabs ---------- */
   async function start() {
     try {
       await loadOrders();
       $('login').hidden = true; $('app').hidden = false; $('topbar').hidden = false;
-      loadSettings(); loadProducts();
+      loadSettings(); loadProducts(); loadCallme();
     } catch (e) { $('login').hidden = false; $('app').hidden = true; $('topbar').hidden = true; $('loginMsg').className = 'msg err'; $('loginMsg').textContent = e.message; }
   }
   $('loginForm').addEventListener('submit', e => { e.preventDefault(); key = $('pw').value; try { sessionStorage.setItem('avn_admin', key); } catch (er) {} $('loginMsg').className = 'msg'; $('loginMsg').textContent = '…'; start(); });
   $('logout').addEventListener('click', () => { key = ''; try { sessionStorage.removeItem('avn_admin'); } catch (e) {} location.reload(); });
-  const TABS = ['orders', 'products', 'shipping', 'numbers', 'replies', 'settings'];
+  const TABS = ['orders', 'callme', 'products', 'shipping', 'numbers', 'replies', 'settings'];
   document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
     TABS.forEach(t => $('tab-' + t).hidden = b.dataset.tab !== t);
     $('bulk').hidden = b.dataset.tab !== 'orders' || !picked.size;
+    if (b.dataset.tab === 'callme') loadCallme();
     if (b.dataset.tab === 'shipping') loadShipping();
     if (b.dataset.tab === 'numbers') { loadChannels(); loadDaily(); }
     if (b.dataset.tab === 'replies') drawReplies();

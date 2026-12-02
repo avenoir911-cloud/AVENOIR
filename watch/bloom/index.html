@@ -565,6 +565,23 @@ html .co .co-card input,html .co .co-card select,html .co .co-card textarea{bord
 .d3 h3{font:400 24px/1.2 var(--serif);margin:6px 6px 0}
 html[lang="ar"] .d3 h3{font:700 22px/1.5 var(--arh)}
 .d3 p{margin:0 6px;font-size:15px;color:var(--quiet)}
+.cm{border-top:1px solid var(--hair);padding-top:14px}
+.cm summary{cursor:pointer;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;list-style:none}
+.cm summary::-webkit-details-marker{display:none}
+.cm form{display:grid;gap:10px;margin-top:12px}
+.cm p.cm-p{margin:0;font-size:14px;color:var(--body)}
+.cm input[type=text],.cm input[type=tel]{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--hair);background:var(--paper);font:inherit;font-size:16px;color:var(--ink);border-radius:0}
+.cm input:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.cm label.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--body);line-height:1.5}
+.cm label.ok input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--ink)}
+.cm form{position:relative}
+html[lang="ar"] .cm input[type=tel]{text-align:right}
+.cm .hp{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+.cm button{min-height:46px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:99px}
+html[lang="ar"] .cm button{font:600 15px/1 var(--ar);letter-spacing:0}
+.cm button:disabled{opacity:.5;cursor:default}
+.cm .cm-msg{margin:0;font-size:14px;min-height:1em}
+.cm .cm-msg.err{color:var(--red)}.cm .cm-msg.ok{color:var(--ok)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "AVENOIR BLOOM", "sku": "bloom", "brand": {"@type": "Brand", "name": "AVENOIR"}, "description": "Fluted bezel, Roman numerals and a date at three. Assembled in the UAE, delivered in 2–3 weeks.", "url": "https://avenoirlab.com/watch/bloom/", "image": ["https://avenoirlab.com/img/catalogue/bloom-front-pink-768.jpg"], "offers": {"@type": "Offer", "url": "https://avenoirlab.com/watch/bloom/", "priceCurrency": "AED", "price": "799", "itemCondition": "https://schema.org/NewCondition", "availability": "https://schema.org/MadeToOrder", "seller": {"@type": "Organization", "name": "AVENOIR"}, "shippingDetails": {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "AED"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "AE"}}}}</script>
 </head>
@@ -625,6 +642,18 @@ html[lang="ar"] .d3 h3{font:700 22px/1.5 var(--arh)}
         <a class="btn wide" id="pv-buy" href="#" target="_blank" rel="noopener noreferrer">Buy now</a>
         <div class="pays"><span>Apple Pay</span><span>Visa</span><span>Mastercard</span><span data-t="byziina">Secured by Ziina</span></div>
         <p class="pol" data-policy hidden><a href="../../delivery.html" data-pol data-t="pol_full">Delivery, warranty &amp; returns</a></p>
+        <details class="cm" id="cm">
+          <summary data-t="cm_open">Not ready today? Let us call you</summary>
+          <form id="cm-form" novalidate>
+            <p class="cm-p" data-t="cm_p">Leave your name and WhatsApp number and we will get in touch about this watch. Nothing to pay now.</p>
+            <input type="text" id="cm-name" name="name" maxlength="60" autocomplete="name" required aria-label="Name">
+            <input type="tel" id="cm-phone" name="phone" maxlength="20" autocomplete="tel" inputmode="tel" dir="ltr" required aria-label="WhatsApp number">
+            <span class="hp" aria-hidden="true"><input type="text" id="cm-web" name="website" tabindex="-1" autocomplete="off"></span>
+            <label class="ok"><input type="checkbox" id="cm-ok" required><span data-t="cm_ok">I agree that AVENOIR may contact me about this watch.</span></label>
+            <button type="submit" id="cm-send" data-t="cm_send">Call me</button>
+            <p class="cm-msg" id="cm-msg" role="status" aria-live="polite"></p>
+          </form>
+        </details>
       </div>
       <div class="trust" id="pv-trust"></div>
       <span class="label spec-h" data-t="specs_h">Specifications</span>
@@ -776,6 +805,7 @@ html[lang="ar"] .d3 h3{font:700 22px/1.5 var(--arh)}
     nav_watches:'Watches', nav_details:'Details', nav_straps:'Straps', nav_faq:'Delivery & questions', menu:'Menu', close:'Close',
     men:'Men', women:'Women', f_all:'All', all_watches:'All watches', back:'All watches',
     buy:'Buy now', aed:'AED', onrequest:'Price on request', cta:'View', total:'Total', byziina:'Secured by Ziina',
+    cm_open:'Not ready today? Let us call you', cm_p:'Leave your name and WhatsApp number and we will get in touch about this watch. Nothing to pay now.', cm_ok:'I agree that AVENOIR may contact me about this watch.', cm_send:'Call me', cm_name:'Your name', cm_phone:'WhatsApp number, e.g. 05X XXX XXXX', cm_done:'Thank you. We will message you on WhatsApp soon.', cm_bad:'Please write your name and a correct WhatsApp number, and tick the box.', cm_err:'Something went wrong. Please try again, or message us on Instagram.',
     addon:'Add a second strap', ask:'Questions before you buy?', ask_link:'Message us on Instagram', privacy:'Privacy',
     s_size:'Case width', s_crystal:'Crystal', s_move:'Movement', s_case:'Case', s_war:'Warranty', s_strap:'Strap', s_hands:'Hands',
     standard:'Standard', pol:'Delivery, warranty & returns', pol_full:'Delivery, warranty & returns', specs_h:'Specifications', v_macro:'Dial detail', v_dialart:'The dial, before assembly',
@@ -797,6 +827,7 @@ html[lang="ar"] .d3 h3{font:700 22px/1.5 var(--arh)}
     nav_watches:'الساعات', nav_details:'التفاصيل', nav_straps:'السيور', nav_faq:'التوصيل والأسئلة', menu:'القائمة', close:'إغلاق',
     men:'رجالي', women:'نسائي', f_all:'الكل', all_watches:'كل الساعات', back:'كل الساعات',
     buy:'اطلب الآن', aed:'درهم', onrequest:'السعر عند الطلب', cta:'شوف الساعة', total:'الإجمالي', byziina:'دفع آمن عبر Ziina',
+    cm_open:'مو جاهز اليوم؟ خلنا نكلمك', cm_p:'اترك اسمك ورقم الواتساب ونتواصل معك بخصوص هذي الساعة. ما في أي دفع الحين.', cm_ok:'أوافق إن AVENOIR تتواصل معي بخصوص هذي الساعة.', cm_send:'كلّموني', cm_name:'اسمك', cm_phone:'رقم الواتساب', cm_done:'شكراً لك. بنراسلك على الواتساب قريب.', cm_bad:'اكتب اسمك ورقم واتساب صحيح، وعلّم على مربع الموافقة.', cm_err:'صار خطأ. جرّب مرة ثانية، أو راسلنا على إنستغرام.',
     addon:'أضف سيراً ثانياً', ask:'عندك سؤال قبل الطلب؟', ask_link:'راسلنا على إنستغرام', privacy:'الخصوصية',
     s_size:'عرض العلبة', s_crystal:'الزجاج', s_move:'الحركة', s_case:'العلبة', s_war:'الضمان', s_strap:'السير', s_hands:'العقارب',
     standard:'الأساسية', pol:'التوصيل والضمان والاسترجاع', pol_full:'التوصيل والضمان والاسترجاع', specs_h:'المواصفات', v_macro:'تفاصيل المينا', v_dialart:'المينا قبل التركيب',
@@ -1234,6 +1265,23 @@ html[lang="ar"] .d3 h3{font:700 22px/1.5 var(--arh)}
   document.getElementById('notice-ig').addEventListener('click', () => { const r = document.getElementById('notice-ref').textContent; if (r) { try { navigator.clipboard.writeText(r).catch(() => {}); } catch (e) {} } });
   addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!notice.hidden) notice.hidden = true; else if (!pv.hidden && !SOLO) document.getElementById('pv-close').click(); else closeMenu(); });
 
+  /* ---------- «not ready today? let us call you»: name + WhatsApp number for the owner, nothing is sent to the visitor ---------- */
+  document.getElementById('cm-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = document.getElementById('cm-msg'), btn = document.getElementById('cm-send');
+    const name = document.getElementById('cm-name').value.trim(), phone = document.getElementById('cm-phone').value.trim(), ok = document.getElementById('cm-ok').checked;
+    const clean = phone.replace(/[\s\-()]/g, '').replace(/^00/, '+');
+    if (!name || !/^\+?[0-9]{7,15}$/.test(clean) || !ok) { msg.className = 'cm-msg err'; msg.textContent = t('cm_bad'); return; }
+    btn.disabled = true; msg.className = 'cm-msg'; msg.textContent = '…';
+    try {
+      const r = await fetch(API + '/callme', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, phone, consent: true, model: cur, lang, website: document.getElementById('cm-web').value }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error();
+      msg.className = 'cm-msg ok'; msg.textContent = t('cm_done'); e.target.reset();
+    } catch (er) { msg.className = 'cm-msg err'; msg.textContent = t('cm_err'); }
+    btn.disabled = false;
+  });
+
   /* ---------- zoom: only as far as the photograph really has detail ---------- */
   document.addEventListener('click', e => { const f = e.target.closest('.slide .frame'); if (!f || !matchMedia('(min-width:960px)').matches) return;
     const img = f.querySelector('img'); const eff = +img.dataset.eff || img.naturalWidth; const z = Math.max(1, Math.min(2, eff / (f.clientWidth * (devicePixelRatio || 1)) * 1.15));
@@ -1250,6 +1298,8 @@ html[lang="ar"] .d3 h3{font:700 22px/1.5 var(--arh)}
   function applyLang() {
     document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-t]').forEach(n => { if (n.dataset.en == null) n.dataset.en = n.innerHTML; n.innerHTML = (lang === 'ar' && AR[n.dataset.t]) ? AR[n.dataset.t] : n.dataset.en; });
+    document.getElementById('cm-name').placeholder = t('cm_name'); document.getElementById('cm-name').setAttribute('aria-label', t('cm_name'));
+    document.getElementById('cm-phone').placeholder = t('cm_phone'); document.getElementById('cm-phone').setAttribute('aria-label', t('cm_phone'));
     ['lang', 'lang2'].forEach(id => { const b = document.getElementById(id); b.textContent = lang === 'ar' ? 'English' : 'العربية'; b.lang = lang === 'ar' ? 'en' : 'ar'; });
     galKey = ''; renderGrid(); renderHomeDetails(); renderStudio(); observe(); if (cur) renderPV(); else { document.title = DATA.meta[lang][0]; setMeta(DATA.meta[lang][1]); } if (!notice.hidden) showResult();
   }

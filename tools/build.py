@@ -80,15 +80,15 @@ def price(k):
 DESC = {
     'home': ('AVENOIR · Steel watches assembled in the UAE',
              'MONTI, LUMI, RAYO and BLOOM: steel watches assembled in the UAE after you order. Card or Apple Pay, delivered in 2–3 weeks. · ساعات ستيل تُجمَّع في الإمارات بعد طلبك.'),
-    'monti': ('MONTI · {p} · AVENOIR', 'Square steel case, TIME IS MONEY in red, blue cabochon crown. Standard: steel bracelet or black leather. Assembled in the UAE, delivered in 2–3 weeks. · علبة ستيل مربعة وعبارة TIME IS MONEY بالأحمر.'),
-    'lumi': ('LUMI · {p} · AVENOIR', 'The smaller square: steel bracelet and TIME IS MONEY in light pink. Assembled in the UAE, delivered in 2–3 weeks. · المربع الأصغر بسوار ستيل.'),
+    'monti': ('MONTI · {p} · AVENOIR', 'Square steel case, a hand-painted red inscription, blue cabochon crown. Standard: steel bracelet or black leather. Assembled in the UAE, delivered in 2–3 weeks. · علبة ستيل مربعة وكتابة حمراء مرسومة باليد.'),
+    'lumi': ('LUMI · {p} · AVENOIR', 'The smaller square: steel bracelet and a hand-painted light-pink inscription. Assembled in the UAE, delivered in 2–3 weeks. · المربع الأصغر بسوار ستيل.'),
     'rayo': ('RAYO · {p} · AVENOIR', 'A steel chronograph with three sub-dials and a tachymeter bezel. Assembled in the UAE, delivered in 2–3 weeks. · كرونوغراف ستيل بثلاث موانئ فرعية.'),
     'bloom': ('BLOOM · {p} · AVENOIR', 'Fluted bezel, Roman numerals and a date at three. Assembled in the UAE, delivered in 2–3 weeks. · إطار مضلّع وأرقام رومانية.'),
 }
 DESC_AR = {
     'home': 'مونتي ولومي ورايو وبلوم: ساعات من الستيل تُجمَّع في الإمارات بعد طلبك. الدفع بالبطاقة أو Apple Pay، والتوصيل خلال 2 إلى 3 أسابيع.',
-    'monti': 'مونتي: هيكل مربع من الستيل، وعبارة TIME IS MONEY بالأحمر، وتاج بحجر أزرق. تُجمَّع في الإمارات وتصل خلال 2 إلى 3 أسابيع.',
-    'lumi': 'لومي: المربع الأصغر بسوار من الستيل وعبارة TIME IS MONEY بالوردي الفاتح. تُجمَّع في الإمارات وتصل خلال 2 إلى 3 أسابيع.',
+    'monti': 'مونتي: هيكل مربع من الستيل، وكتابة حمراء مرسومة باليد، وتاج بحجر أزرق. تُجمَّع في الإمارات وتصل خلال 2 إلى 3 أسابيع.',
+    'lumi': 'لومي: المربع الأصغر بسوار من الستيل وكتابة وردية فاتحة مرسومة باليد. تُجمَّع في الإمارات وتصل خلال 2 إلى 3 أسابيع.',
     'rayo': 'رايو: كرونوغراف من الستيل بثلاث موانئ فرعية وإطار تاكيميتر. تُجمَّع في الإمارات وتصل خلال 2 إلى 3 أسابيع.',
     'bloom': 'بلوم: إطار مضلّع وأرقام رومانية وتاريخ عند الساعة الثالثة. تُجمَّع في الإمارات وتصل خلال 2 إلى 3 أسابيع.'}
 AR_NAME = {'monti': 'مونتي', 'lumi': 'لومي', 'rayo': 'رايو', 'bloom': 'بلوم'}

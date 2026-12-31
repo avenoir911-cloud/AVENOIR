@@ -427,11 +427,6 @@ body.printing{overflow:hidden}
     else if (m === 'bloom') L.push(`BLOOM x1, ${(OPT_EN.dial[s.dial]) || s.dial || ''} dial`);
     else L.push(`${(m || '').toUpperCase()} x1`);
     (o.extras || []).forEach(x => L.push(`+ Extra strap: ${SUP.extra[x] || x}`));
-    if (isGift(o)) {
-      L.push('', 'GIFT ORDER');
-      if (o.gift_wrap) L.push('Gift wrap please');
-      if (o.gift_hide_price) L.push('No invoice or price inside the box');
-    }
     return L.join('\n');
   }
   const OPT_EN = {

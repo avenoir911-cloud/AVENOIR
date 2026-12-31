@@ -154,7 +154,7 @@ body.printing{overflow:hidden}
   <section class="login card" id="login">
     <h1 style="margin-top:0">AVENOIR</h1>
     <p class="muted">لوحة الإدارة. اكتب كلمة المرور، وتبقى محفوظة في هذا المتصفح لين تقفله.</p>
-    <form id="loginForm" style="display:grid;gap:10px"><input type="password" id="pw" autocomplete="current-password" placeholder="كلمة المرور" required><button>دخول</button></form>
+    <form id="loginForm" method="post" action="#" style="display:grid;gap:10px"><input type="text" name="username" value="admin" autocomplete="username" hidden><input type="password" name="password" id="pw" autocomplete="current-password" placeholder="كلمة المرور" required><label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="remember" checked style="width:18px;height:18px;accent-color:var(--ink)"> تذكرني على هالجهاز</label><button>دخول</button></form>
     <p class="msg" id="loginMsg"></p>
   </section>
 
@@ -280,7 +280,9 @@ body.printing{overflow:hidden}
   const toast = t => { const n = $('toast'); n.textContent = t; n.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => n.classList.remove('on'), 1800); };
   const copy = async t => { try { await navigator.clipboard.writeText(t); } catch (e) { const a = el('textarea', { value: t }); document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } toast('تم النسخ'); };
 
-  let key = ''; try { key = sessionStorage.getItem('avn_admin') || ''; } catch (e) {}
+  /* «remember me»: the key stays on this device (localStorage) until «خروج»; otherwise only for this visit (sessionStorage) */
+  let key = ''; try { key = localStorage.getItem('avn_admin') || sessionStorage.getItem('avn_admin') || ''; } catch (e) {}
+  const forgetKey = () => { try { localStorage.removeItem('avn_admin'); sessionStorage.removeItem('avn_admin'); } catch (e) {} };
   let orders = [], settings = {}, filter = 'todo', picked = new Set();
 
   async function call(body) {
@@ -326,10 +328,10 @@ body.printing{overflow:hidden}
       await loadOrders();
       $('login').hidden = true; $('app').hidden = false; $('topbar').hidden = false;
       loadSettings(); loadProducts(); loadCallme();
-    } catch (e) { $('login').hidden = false; $('app').hidden = true; $('topbar').hidden = true; $('loginMsg').className = 'msg err'; $('loginMsg').textContent = e.message; }
+    } catch (e) { if (e.status === 401) { forgetKey(); key = ''; } $('login').hidden = false; $('app').hidden = true; $('topbar').hidden = true; $('loginMsg').className = 'msg err'; $('loginMsg').textContent = e.message; }
   }
-  $('loginForm').addEventListener('submit', e => { e.preventDefault(); key = $('pw').value; try { sessionStorage.setItem('avn_admin', key); } catch (er) {} $('loginMsg').className = 'msg'; $('loginMsg').textContent = '…'; start(); });
-  $('logout').addEventListener('click', () => { key = ''; try { sessionStorage.removeItem('avn_admin'); } catch (e) {} location.reload(); });
+  $('loginForm').addEventListener('submit', e => { e.preventDefault(); key = $('pw').value; forgetKey(); try { ($('remember').checked ? localStorage : sessionStorage).setItem('avn_admin', key); } catch (er) {} $('loginMsg').className = 'msg'; $('loginMsg').textContent = '…'; start(); });
+  $('logout').addEventListener('click', () => { key = ''; forgetKey(); location.reload(); });
   const TABS = ['orders', 'callme', 'products', 'shipping', 'numbers', 'replies', 'settings'];
   document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', String(x === b)));

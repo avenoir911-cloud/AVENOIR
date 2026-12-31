@@ -407,6 +407,29 @@ body.printing{overflow:hidden}
     if (id && CUT.has(id)) return { src: `img/cut/${id}.webp`, exact: true };
     return CARD[m] ? { src: `img/cut/${CARD[m]}.webp`, exact: false } : null;
   }
+  /* message for the supplier (MR.TIME): short, in English, with the codes from his sheet.
+     Codes: case 1 = steel; dial 1-1 / 1-2 = red «TIME IS MONEY» with blue / silver hands (MONTI);
+     dial 2-1 / 2-2 = light-pink «TIME IS MONEY» with blue / silver hands (LUMI). No code on the sheet → plain words. */
+  const SUP = {
+    strap: { black: 'black leather strap', brown: 'cognac (brown) leather strap', navy: 'navy leather strap', green: 'green leather strap', cream: 'ivory leather strap', white: 'white leather strap', bracelet: 'steel bracelet (silver)' },
+    extra: { black: 'black leather', brown: 'cognac leather', navy: 'navy leather', green: 'green leather', cream: 'ivory leather', white: 'white leather', bracelet: 'steel bracelet', steel: 'steel bracelet', 'navy-rubber': 'navy rubber' },
+  };
+  function supplierText(o) {
+    const s = o.options || {}, m = o.model, L = [`Order ${o.ref}`];
+    const hands = s.hands === 'silver' ? 'silver hands' : 'blue hands';
+    if (m === 'monti') { L.push('MONTI', 'Case: 1 (steel)', `Dial: ${s.hands === 'silver' ? '1-2' : '1-1'} (red, ${hands})`, `Strap: ${SUP.strap[s.strap] || s.strap || '-'}`); }
+    else if (m === 'lumi') { L.push('LUMI', 'Case: 1 (steel)', `Dial: ${s.hands === 'silver' ? '2-2' : '2-1'} (light pink, ${hands})`, 'Strap: steel bracelet (silver)'); }
+    else if (m === 'rayo') { L.push('RAYO chronograph', `Colour: ${(OPT_EN.colour[s.colour]) || s.colour || '-'}`); }
+    else if (m === 'bloom') { L.push('BLOOM', `Dial: ${(OPT_EN.dial[s.dial]) || s.dial || '-'}`); }
+    else L.push((m || '').toUpperCase());
+    (o.extras || []).forEach(x => L.push(`+ Extra strap: ${SUP.extra[x] || x}`));
+    L.push('Qty: 1', 'Please send photos before shipping. Thank you.');
+    return L.join('\n');
+  }
+  const OPT_EN = {
+    colour: { 'gold-ice-black': 'ice blue dial, gold, black rubber', 'gold-navy-navy': 'navy dial, gold, navy rubber', 'silver-black-steel': 'black dial, steel bracelet', 'silver-ice-steel': 'ice blue dial, steel bracelet', 'silver-white-bluehands-steel': 'white dial, blue hands, steel bracelet', 'silver-white-steel': 'white dial, steel bracelet' },
+    dial: { pink: 'rose pink', white: 'ivory and gold', blue: 'ice blue and gold' },
+  };
   function photoEl(o, big) {
     const ph = photoOf(o);
     if (!ph) return el('div', { className: big ? 'wph big none' : 'wph none', textContent: big ? 'ما في صورة لهالطلب' : '' });
@@ -536,6 +559,15 @@ body.printing{overflow:hidden}
         el('span', { textContent: 'تاريخ الطلب' }), el('div', { textContent: fmtDate(o.created_at) }),
         ...(o.shipped_at ? [el('span', { textContent: 'انشحن' }), el('div', { textContent: fmtDate(o.shipped_at) })] : []),
       ]),
+    ]));
+
+    // supplier
+    const supTxt = el('textarea', { value: supplierText(o), dir: 'ltr', rows: 9, style: 'font-family:ui-monospace,Menlo,monospace;font-size:14px;text-align:left' });
+    B.push(el('div', { className: 'card' }, [
+      el('h2', { textContent: 'رسالة للمورد' }),
+      el('p', { className: 'muted', style: 'margin-top:-6px', textContent: 'جاهزة بأرقام شيت المورد. عدّل عليها إذا تبا، وانسخها وأرسلها له.' }),
+      supTxt,
+      el('div', { className: 'acts' }, [btn('نسخ الرسالة', () => copy(supTxt.value)), btn('ترجع للأصل', () => { supTxt.value = supplierText(o); }, 'ghost')]),
     ]));
 
     // shipping

@@ -279,10 +279,6 @@ html[lang="ar"] .dfig b{font:400 22px/1.5 var(--arh)}
 .st-stage{position:absolute;left:50%;top:50%;height:min(84%,760px);aspect-ratio:3/5;transform:translate(-50%,-50%);display:grid;place-items:center}
 .st-stage>*{grid-area:1/1}
 .st-stage picture{display:contents}
-.st-x2{position:absolute;right:-14%;bottom:2%;width:42%;background:rgba(255,255,255,.92);border-radius:16px;padding:8px 8px 6px;box-shadow:0 10px 26px rgba(0,0,0,.18);display:grid;justify-items:center;gap:2px;animation:stIn .5s cubic-bezier(.2,.7,.2,1);z-index:2}
-.st-stage .st-x2 img{transform:none;filter:none;animation:none;max-height:none;width:100%;aspect-ratio:3/4;object-fit:contain}
-.st-x2 small{font-size:11px;line-height:1.3;color:#141210;text-align:center}
-html[dir="rtl"] .st-x2{right:auto;left:-14%}
 .st-stage img{max-height:100%;max-width:100%;width:auto;height:auto;transform:rotate(7deg);filter:drop-shadow(0 26px 28px rgba(0,0,0,.20));animation:stIn .6s cubic-bezier(.2,.7,.2,1)}
 .st-ph{display:grid;justify-items:center;gap:16px;text-align:center;max-width:240px;animation:stIn .6s}
 .st-ph i{width:140px;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 24px 40px rgba(0,0,0,.18)}
@@ -1035,7 +1031,7 @@ html[lang="ar"] .cm button{font:600 15px/1 var(--ar);letter-spacing:0}
     'gold-ice-black': ['#BFE0EF', '#acd5e9', '#0f2733', '#B3201C'], 'gold-navy-navy': ['#1e2b52', '#26365f', '#eef0f7', '#e7c776'], 'silver-black-steel': ['#d9d9d5', '#cdcdc8', '#151515', '#B3201C'],
     'silver-white-steel': ['#ebe8e1', '#e0dcd3', '#151515', '#B3201C'], 'silver-ice-steel': ['#cfe5ee', '#bddbe7', '#0f2733', '#B3201C'], 'silver-white-bluehands-steel': ['#dde4f1', '#cdd7eb', '#14204a', '#2443a8'],
     pink: ['#F1CFC6', '#e9beb3', '#3d1d16', '#B3201C'], white: ['#EFE6D3', '#e5dac3', '#2e2618', '#B3201C'], blue: ['#CDE3EE', '#bad8e6', '#0f2733', '#B3201C'] };
-  let sk = 'monti', stKey = '', fromStudio = false;
+  let sk = 'monti', stKey = '', fromStudio = false, stX = false;
   // soft tint for galleries and the order sheet (photographs are multiplied onto it), per model and colour
   const SOFT = { monti: '#F3DCD6', lumi: '#F6E3E5', 'gold-navy-navy': '#DDE2EF', rayo: '#DCEDF5', bloom: '#F6E0D9', white: '#F3EEE3', blue: '#DDEBF2' };
   const themeOf = k => { const s = state[k]; return TH[k] || TH[s.colour] || TH[s.dial] || TH.monti; };
@@ -1048,31 +1044,26 @@ html[lang="ar"] .cm button{font:600 15px/1 var(--ar);letter-spacing:0}
     [['--sbg', th[0]], ['--sgh', th[1]], ['--sfg', th[2]], ['--sfg2', th[2] + 'cc'], ['--sacc', th[3]]].forEach(([a, b]) => sec.style.setProperty(a, b));
     document.getElementById('st-ghost').textContent = w.name;
     document.getElementById('st-sub').textContent = lang === 'ar' ? w.subAr.replace(/TIME IS MONEY/g, '\u2066TIME IS MONEY\u2069') : w.sub;
-    const front = w.slots(s).front, key = k + '|' + (front || w.groups.map(g => s[g.id]).join('-'));
+    /* a chosen second strap is shown on the watch (MONTI leather colours / bracelet), so the photo follows the last strap picked */
+    const xid = k === 'monti' && s._x[0], xf = xid ? (xid === 'bracelet' ? `monte-front-bracelet-${s.hands}-hands` : `monte-front-${xid}-leather`) : null;
+    const front = (stX && xf && CUT.has(xf)) ? xf : w.slots(s).front, key = k + '|' + (front || w.groups.map(g => s[g.id]).join('-'));
     if (key !== stKey) { stKey = key; const stage = document.getElementById('st-stage');
       const alt = `${w.name}, ${w.groups.map(g => L(g.opts.find(x => x.id === s[g.id]))).join(', ')}`;
       if (front && CUT.has(front)) stage.replaceChildren(cutPic(front, alt, false));
       else if (front && IMG[front]) stage.replaceChildren(pic(front, '40vw', alt, true));
       else { const g = w.groups.find(g => g.opts.length > 1) || w.groups[0]; stage.replaceChildren(el('div', { class: 'st-ph' }, [ el('i', { style: `background:${g.opts.find(x => x.id === s[g.id]).sw}` }), el('small', { text: t('st_nophoto') }) ])); } }
-    /* second strap: a small card with the watch on that strap, so choosing it shows something (the main photo stays the main build) */
-    { const stage = document.getElementById('st-stage'), old = stage.querySelector('.st-x2'), xid = s._x[0];
-      const xf = k === 'monti' && xid ? (xid === 'bracelet' ? `monte-front-bracelet-${s.hands}-hands` : `monte-front-${xid}-leather`) : null;
-      const xkey = xf && CUT.has(xf) ? xf + '|' + lang : '';
-      if ((old && old.dataset.k) !== xkey || (!xkey && old)) { if (old) old.remove();
-        if (xkey) { const xo = (extrasFor(k).find(x => x.id === xid)) || { en: xid, ar: xid };
-          stage.append(el('div', { class: 'st-x2', 'data-k': xkey }, [ cutPic(xf, `${w.name}, ${L(xo)}`, false), el('small', { text: `${t('st_x')}: ${L(xo)}` }) ])); } } }
     const ms = ORDER.filter(m => !W[m].soon);
-    document.getElementById('st-models').replaceChildren(...ms.map(m => el('button', { type: 'button', role: 'radio', class: 'st-m', 'aria-checked': String(m === k), style: `--c:${DOT[m]}`, onclick: () => { sk = m; renderStudio(); } }, [ el('i'), el('span', { text: W[m].name }) ])));
+    document.getElementById('st-models').replaceChildren(...ms.map(m => el('button', { type: 'button', role: 'radio', class: 'st-m', 'aria-checked': String(m === k), style: `--c:${DOT[m]}`, onclick: () => { sk = m; stX = false; renderStudio(); } }, [ el('i'), el('span', { text: W[m].name }) ])));
     const sw = (on, bg, label, fn, cls) => el('button', { type: 'button', role: 'radio', class: cls || null, 'aria-checked': String(on), 'aria-label': label, title: label, style: bg ? `background:${bg}` : null, onclick: fn });
     const box = [];
     w.groups.forEach(g => { const a = allowed(k, g); const c = g.opts.find(x => x.id === s[g.id]);
       box.push(el('span', { class: 'st-lab', text: L(g) }), el('div', { class: 'st-val', text: L(c) }));
-      if (a.length > 1) box.push(el('div', { class: 'st-sw', role: 'radiogroup', 'aria-label': L(g) }, a.map(x => sw(s[g.id] === x.id, x.sw, L(x), () => { s[g.id] = x.id; sanitize(k); renderStudio(); })))); });
+      if (a.length > 1) box.push(el('div', { class: 'st-sw', role: 'radiogroup', 'aria-label': L(g) }, a.map(x => sw(s[g.id] === x.id, x.sw, L(x), () => { s[g.id] = x.id; stX = false; sanitize(k); renderStudio(); })))); });
     const ex = extrasFor(k);
     if (ex.length && priceOf(k) != null) { const names = s._x.map(id => L(ex.find(x => x.id === id) || { en: id, ar: id })).join(', ');
       box.push(el('span', { class: 'st-lab', text: `${t('st_x')} · + ${fmt(EXTRA)}` }), el('div', { class: 'st-val', text: names || t('st_none') }),
-        el('div', { class: 'st-sw', role: 'radiogroup', 'aria-label': t('st_x') }, [ sw(!s._x.length, null, t('st_none'), () => { s._x = []; renderStudio(); }, 'none'),
-          ...ex.map(x => sw(s._x.includes(x.id), x.sw, L(x), () => { s._x = s._x.includes(x.id) ? s._x.filter(i => i !== x.id) : (maxExtras(k) === 1 ? [x.id] : [...s._x, x.id]); sanitize(k); renderStudio(); })) ])); }
+        el('div', { class: 'st-sw', role: 'radiogroup', 'aria-label': t('st_x') }, [ sw(!s._x.length, null, t('st_none'), () => { s._x = []; stX = false; renderStudio(); }, 'none'),
+          ...ex.map(x => sw(s._x.includes(x.id), x.sw, L(x), () => { stX = true; s._x = s._x.includes(x.id) ? s._x.filter(i => i !== x.id) : (maxExtras(k) === 1 ? [x.id] : [...s._x, x.id]); sanitize(k); renderStudio(); })) ])); }
     document.getElementById('st-opts').replaceChildren(...box);
     document.getElementById('st-buy').replaceChildren(el('div', {}, [ el('span', { class: 'st-lab', text: t('st_total') }), el('div', { class: 'st-tot num', text: fmt(total(k)) }), el('small', { text: t('st_incl') }) ]),
       el('button', { type: 'button', class: 'st-go', text: t('st_go'), onclick: () => { const fr = w.slots(s).front; const u = new URL(buyHref(k)); try { const ck = n => (document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]+)')) || [])[1]; if (ck('_fbp')) u.searchParams.set('fbp', decodeURIComponent(ck('_fbp'))); if (ck('_fbc')) u.searchParams.set('fbc', decodeURIComponent(ck('_fbc'))); localStorage.setItem('avn_last_checkout', JSON.stringify({ content_ids: [k], content_type: 'product', value: total(k), currency: 'AED', at: Date.now() })); } catch (e) {}

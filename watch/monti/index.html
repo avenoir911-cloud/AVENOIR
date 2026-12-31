@@ -279,6 +279,10 @@ html[lang="ar"] .dfig b{font:400 22px/1.5 var(--arh)}
 .st-stage{position:absolute;left:50%;top:50%;height:min(84%,760px);aspect-ratio:3/5;transform:translate(-50%,-50%);display:grid;place-items:center}
 .st-stage>*{grid-area:1/1}
 .st-stage picture{display:contents}
+.st-x2{position:absolute;right:-14%;bottom:2%;width:42%;background:rgba(255,255,255,.92);border-radius:16px;padding:8px 8px 6px;box-shadow:0 10px 26px rgba(0,0,0,.18);display:grid;justify-items:center;gap:2px;animation:stIn .5s cubic-bezier(.2,.7,.2,1);z-index:2}
+.st-stage .st-x2 img{transform:none;filter:none;animation:none;max-height:none;width:100%;aspect-ratio:3/4;object-fit:contain}
+.st-x2 small{font-size:11px;line-height:1.3;color:#141210;text-align:center}
+html[dir="rtl"] .st-x2{right:auto;left:-14%}
 .st-stage img{max-height:100%;max-width:100%;width:auto;height:auto;transform:rotate(7deg);filter:drop-shadow(0 26px 28px rgba(0,0,0,.20));animation:stIn .6s cubic-bezier(.2,.7,.2,1)}
 .st-ph{display:grid;justify-items:center;gap:16px;text-align:center;max-width:240px;animation:stIn .6s}
 .st-ph i{width:140px;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 24px 40px rgba(0,0,0,.18)}
@@ -1050,6 +1054,13 @@ html[lang="ar"] .cm button{font:600 15px/1 var(--ar);letter-spacing:0}
       if (front && CUT.has(front)) stage.replaceChildren(cutPic(front, alt, false));
       else if (front && IMG[front]) stage.replaceChildren(pic(front, '40vw', alt, true));
       else { const g = w.groups.find(g => g.opts.length > 1) || w.groups[0]; stage.replaceChildren(el('div', { class: 'st-ph' }, [ el('i', { style: `background:${g.opts.find(x => x.id === s[g.id]).sw}` }), el('small', { text: t('st_nophoto') }) ])); } }
+    /* second strap: a small card with the watch on that strap, so choosing it shows something (the main photo stays the main build) */
+    { const stage = document.getElementById('st-stage'), old = stage.querySelector('.st-x2'), xid = s._x[0];
+      const xf = k === 'monti' && xid ? (xid === 'bracelet' ? `monte-front-bracelet-${s.hands}-hands` : `monte-front-${xid}-leather`) : null;
+      const xkey = xf && CUT.has(xf) ? xf + '|' + lang : '';
+      if ((old && old.dataset.k) !== xkey || (!xkey && old)) { if (old) old.remove();
+        if (xkey) { const xo = (extrasFor(k).find(x => x.id === xid)) || { en: xid, ar: xid };
+          stage.append(el('div', { class: 'st-x2', 'data-k': xkey }, [ cutPic(xf, `${w.name}, ${L(xo)}`, false), el('small', { text: `${t('st_x')}: ${L(xo)}` }) ])); } } }
     const ms = ORDER.filter(m => !W[m].soon);
     document.getElementById('st-models').replaceChildren(...ms.map(m => el('button', { type: 'button', role: 'radio', class: 'st-m', 'aria-checked': String(m === k), style: `--c:${DOT[m]}`, onclick: () => { sk = m; renderStudio(); } }, [ el('i'), el('span', { text: W[m].name }) ])));
     const sw = (on, bg, label, fn, cls) => el('button', { type: 'button', role: 'radio', class: cls || null, 'aria-checked': String(on), 'aria-label': label, title: label, style: bg ? `background:${bg}` : null, onclick: fn });

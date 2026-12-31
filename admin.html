@@ -348,6 +348,7 @@ body.printing{overflow:hidden}
   /* ---------- orders ---------- */
   const isPaid = o => o.ziina_status === 'completed';
   const isTest = o => o.test || o.model === 'trial';
+  const isGift = o => !!(o.gift_wrap || o.gift_message || o.gift_hide_price);
   const st = o => o.fulfillment_status || 'new';
   const GROUPS = {
     todo: ['تحتاج تجهيز', o => isPaid(o) && ['new', 'preparing'].includes(st(o))],
@@ -426,6 +427,11 @@ body.printing{overflow:hidden}
     else if (m === 'bloom') L.push(`BLOOM x1, ${(OPT_EN.dial[s.dial]) || s.dial || ''} dial`);
     else L.push(`${(m || '').toUpperCase()} x1`);
     (o.extras || []).forEach(x => L.push(`+ Extra strap: ${SUP.extra[x] || x}`));
+    if (isGift(o)) {
+      L.push('', 'GIFT ORDER');
+      if (o.gift_wrap) L.push('Gift wrap please');
+      if (o.gift_hide_price) L.push('No invoice or price inside the box');
+    }
     return L.join('\n');
   }
   const OPT_EN = {
@@ -484,7 +490,15 @@ body.printing{overflow:hidden}
       shipped: [`هلا ${first}، طلبك ${o.ref} انشحن${o.courier ? ' مع ' + o.courier : ''}.${o.tracking_no ? ' رقم التتبع: ' + o.tracking_no : ''} أي سؤال رد علينا هني.`, `Hi ${first}, your order ${o.ref} has shipped${o.courier ? ' with ' + o.courier : ''}.${o.tracking_no ? ' Tracking number: ' + o.tracking_no : ''} Reply here with any questions.`],
       delivered: [`هلا ${first}، نتمنى الساعة عجبتك 🤍 إذا حاب ترسل لنا صورة لها نكون ممتنين، وما ننشرها إلا بإذنك.`, `Hi ${first}, we hope you love your watch 🤍 If you'd like to send us a photo of it we'd be grateful, and we'll only share it with your permission.`],
     }[kind];
-    return intl ? T[0] + '\n\n' + T[1] : T[0];
+    /* gift orders: the buyer is not the one wearing it, so the wording changes */
+    const G = isGift(o) && {
+      unpaid: [`هلا ${first}، معك AVENOIR. لاحظنا إن طلب الهدية (ساعة ${m}، رقم ${o.ref}) ما اكتمل الدفع فيه. إذا واجهتك مشكلة أو عندك سؤال، رد علينا هني ونساعدك.`, `Hi ${first}, this is AVENOIR. Your gift order for the ${m} (${o.ref}) wasn't completed. If anything went wrong or you have a question, just reply here.`],
+      preparing: [`هلا ${first}، معك AVENOIR. استلمنا طلب الهدية ${o.ref} (ساعة ${m}) وبدينا نجهزها${o.gift_wrap ? ' ونغلفها' : ''}${o.gift_hide_price ? '، وما بنحط أي سعر أو فاتورة داخل الطرد' : ''}. بنبلغك أول ما تنشحن.`, `Hi ${first}, this is AVENOIR. We've received your gift order ${o.ref} for the ${m} and started preparing it${o.gift_wrap ? ' and wrapping it' : ''}${o.gift_hide_price ? ', with no price or invoice in the parcel' : ''}. We'll let you know when it ships.`],
+      shipped: [`هلا ${first}، الهدية (طلب ${o.ref}) انشحنت${o.courier ? ' مع ' + o.courier : ''}.${o.tracking_no ? ' رقم التتبع: ' + o.tracking_no : ''} أي سؤال رد علينا هني.`, `Hi ${first}, your gift (order ${o.ref}) has shipped${o.courier ? ' with ' + o.courier : ''}.${o.tracking_no ? ' Tracking number: ' + o.tracking_no : ''} Reply here with any questions.`],
+      delivered: [`هلا ${first}، الهدية وصلت 🤍 نتمنى إنها عجبت اللي أهديته إياها. شكراً إنك اخترت AVENOIR.`, `Hi ${first}, your gift has been delivered 🤍 We hope they love it. Thank you for choosing AVENOIR.`],
+    }[kind];
+    const U = G || T;
+    return intl ? U[0] + '\n\n' + U[1] : U[0];
   }
   const waLink = (o, kind) => 'https://wa.me/' + (o.customer_phone || '').replace(/\D/g, '') + (kind ? '?text=' + encodeURIComponent(waText(o, kind)) : '');
 
@@ -564,7 +578,7 @@ body.printing{overflow:hidden}
     ]));
 
     // supplier
-    const supTxt = el('textarea', { value: supplierText(o), dir: 'ltr', rows: 4, style: 'font-family:ui-monospace,Menlo,monospace;font-size:14px;text-align:left' });
+    const supTxt = el('textarea', { value: supplierText(o), dir: 'ltr', rows: supplierText(o).split('\n').length + 1, style: 'font-family:ui-monospace,Menlo,monospace;font-size:14px;text-align:left' });
     B.push(el('div', { className: 'card' }, [
       el('h2', { textContent: 'رسالة للمورد' }),
       el('p', { className: 'muted', style: 'margin-top:-6px', textContent: 'مختصرة بحروف المورد (B سوار، C جلد أسود). عدّل عليها إذا تبا، وانسخها وأرسلها له.' }),

@@ -51,9 +51,16 @@ h2{font-size:16px;font-weight:700;line-height:1.3;margin:0 0 10px}
 .tools{display:flex;gap:8px;align-items:center;margin:8px 0}
 .tools input[type=search]{flex:1}
 .list{display:grid;gap:8px}
-.o{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--hair);border-radius:var(--r);padding:12px 14px;cursor:pointer;text-align:start}
+.o{display:grid;grid-template-columns:auto auto 1fr auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--hair);border-radius:var(--r);padding:12px 14px;cursor:pointer;text-align:start}
 .o:hover{border-color:#cfc6b5}
 .o .pick{width:20px;height:20px;accent-color:var(--ink)}
+.wph{position:relative;width:56px;height:56px;border-radius:10px;background:#fff;border:1px solid var(--hair);display:grid;place-items:center;overflow:hidden}
+.wph img{width:100%;height:100%;object-fit:contain;padding:3px}
+.wph small{position:absolute;inset:auto 0 0 0;background:rgba(244,241,234,.92);font-size:9px;text-align:center;color:var(--muted);line-height:1.5}
+.wph.big{width:100%;height:320px;margin:0 0 14px;border-radius:var(--r);display:flex;flex-direction:column}
+.wph.big img{flex:1;min-height:0;height:auto;padding:14px}
+.wph.big small{position:static;font-size:12px;padding:6px 10px;background:#f6f3ec;width:100%}
+.wph.none{color:var(--muted);font-size:13px}
 .o .who b{display:block;font-size:15px}
 .o .who span{display:block;font-size:13px;color:var(--muted)}
 .o .end span{margin-top:4px}
@@ -370,10 +377,42 @@ body.printing{overflow:hidden}
       return b;
     }));
   }
-  const what = o => {
-    const opts = Object.values(o.options || {}).filter(Boolean).join(' · ');
-    return `${(o.model || '').toUpperCase()}${opts ? ' · ' + opts : ''}${(o.extras || []).length ? ' · + ' + o.extras.join('، ') : ''}`;
+  /* the watch in words (Arabic labels as on the site) and its photo */
+  const NAME_AR = { monti: 'مونتي', lumi: 'لومي', rayo: 'رايو', bloom: 'بلوم' };
+  const OPT_AR = {
+    tier: { standard: 'الأساسية' },
+    strap: { black: 'جلد أسود', bracelet: 'سوار ستيل', brown: 'جلد بني', navy: 'جلد كحلي', green: 'جلد أخضر', cream: 'جلد عاجي', white: 'جلد أبيض' },
+    hands: { blue: 'عقارب زرقاء', silver: 'عقارب فضية' },
+    colour: { 'gold-ice-black': 'أزرق ثلجي، ذهبي، مطاط أسود', 'gold-navy-navy': 'كحلي، ذهبي، مطاط كحلي', 'silver-black-steel': 'أسود، ستيل', 'silver-ice-steel': 'أزرق ثلجي، ستيل', 'silver-white-bluehands-steel': 'أبيض، عقارب زرقاء، ستيل', 'silver-white-steel': 'أبيض، ستيل' },
+    dial: { pink: 'ميناء وردي', white: 'ميناء عاجي وذهبي', blue: 'ميناء أزرق ثلجي وذهبي' },
   };
+  const EXTRA_AR = { navy: 'جلد كحلي', black: 'جلد أسود', brown: 'جلد بني', green: 'جلد أخضر', cream: 'جلد عاجي', white: 'جلد أبيض', bracelet: 'سوار ستيل', 'navy-rubber': 'مطاط كحلي', steel: 'سوار ستيل' };
+  const what = o => {
+    const op = o.options || {};
+    const opts = ['tier', 'strap', 'hands', 'colour', 'dial'].filter(k => op[k]).map(k => (OPT_AR[k] && OPT_AR[k][op[k]]) || op[k]).join(' · ');
+    const name = NAME_AR[o.model] ? `${NAME_AR[o.model]} ${(o.model || '').toUpperCase()}` : (o.model || '').toUpperCase();
+    return `${name}${opts ? ' · ' + opts : ''}${(o.extras || []).length ? ' · + سير إضافي: ' + o.extras.map(x => EXTRA_AR[x] || x).join('، ') : ''}`;
+  };
+  const CUT = new Set(['monte-front-brown-leather','monte-front-navy-leather','monte-front-green-leather','monte-front-cream-leather','monte-front-white-leather','monte-front-bracelet-blue-hands','monte-front-bracelet-silver-hands','monte-front-black-leather','lumi-front-blue-hands','lumi-front-silver-hands','rayo-front-gold-ice-black','rayo-front-gold-navy-navy','rayo-front-silver-black-steel','rayo-front-silver-white-steel','rayo-front-silver-ice-steel','rayo-front-silver-white-bluehands-steel','bloom-front-pink','bloom-front-white','bloom-front-blue']);
+  const CARD = { monti: 'monte-front-black-leather', lumi: 'lumi-front-blue-hands', rayo: 'rayo-front-silver-black-steel', bloom: 'bloom-front-pink' };
+  /* same photo choice as the watch page; when that exact combination has no photo, the model's main photo is shown and marked as not exact */
+  function photoOf(o) {
+    const s = o.options || {}, m = o.model; let id = null;
+    if (m === 'monti') id = s.strap === 'bracelet' ? `monte-front-bracelet-${s.hands}-hands` : (s.hands === 'blue' ? `monte-front-${s.strap}-leather` : null);
+    else if (m === 'lumi') id = `lumi-front-${s.hands}-hands`;
+    else if (m === 'rayo') id = `rayo-front-${s.colour}`;
+    else if (m === 'bloom') id = `bloom-front-${s.dial}`;
+    if (id && CUT.has(id)) return { src: `img/cut/${id}.webp`, exact: true };
+    return CARD[m] ? { src: `img/cut/${CARD[m]}.webp`, exact: false } : null;
+  }
+  function photoEl(o, big) {
+    const ph = photoOf(o);
+    if (!ph) return el('div', { className: big ? 'wph big none' : 'wph none', textContent: big ? 'ما في صورة لهالطلب' : '' });
+    return el('div', { className: big ? 'wph big' : 'wph' }, [
+      el('img', { src: ph.src, alt: what(o), loading: 'lazy', decoding: 'async' }),
+      ...(ph.exact ? [] : [el('small', { textContent: big ? 'صورة تقريبية: ما عندنا صورة لهالتركيبة بالضبط. اعتمد على الوصف.' : 'تقريبية' })]),
+    ]);
+  }
   const place = o => (o.country && o.country !== 'AE') ? `${countryAr(o.country)}${o.city ? ' · ' + o.city : ''}` : (EM[o.emirate] || o.emirate || '');
   const pillOf = o => !isPaid(o) && st(o) !== 'cancelled' ? ['unpaid', PAY[o.ziina_status] || 'ما بدأ الدفع'] : [st(o), STATUS[st(o)]];
 
@@ -391,6 +430,7 @@ body.printing{overflow:hidden}
       pick.addEventListener('change', () => { pick.checked ? picked.add(o.ref) : picked.delete(o.ref); drawBulk(); });
       const card = el('div', { className: 'o', role: 'button', tabIndex: 0 }, [
         pick,
+        photoEl(o),
         el('div', { className: 'who' }, [el('b', { textContent: (o.customer_name || 'بدون اسم') + (o.gift_wrap || o.gift_message ? ' 🎁' : '') }), el('span', { textContent: `${what(o)} · ${place(o) || '—'}` }), el('span', { textContent: `\u2066${o.ref}\u2069 · ${fmtDate(o.created_at)}${isTest(o) ? ' · تجربة' : ''}` })]),
         el('div', { className: 'end' }, [el('b', { textContent: `${o.amount_aed} د.إ` }), el('span', { className: 'pill ' + pc, textContent: pt })]),
       ]);
@@ -486,6 +526,7 @@ body.printing{overflow:hidden}
     // watch + money
     B.push(el('div', { className: 'card' }, [
       el('h2', { textContent: 'الطلب' }),
+      photoEl(o, true),
       el('div', { className: 'kv' }, [
         el('span', { textContent: 'الساعة' }), el('div', { textContent: what(o) }),
         el('span', { textContent: 'المبلغ' }), el('div', { textContent: `${o.amount_aed} درهم` + (o.shipping_aed ? ` (منها شحن ${o.shipping_aed})` : '') + (o.gift_aed ? ` (وتغليف ${o.gift_aed})` : '') }),

@@ -488,9 +488,9 @@ body.printing{overflow:hidden}
     /* gift orders: the buyer is not the one wearing it, so the wording changes */
     const G = isGift(o) && {
       unpaid: [`هلا ${first}، معك AVENOIR. لاحظنا إن طلب الهدية (ساعة ${m}، رقم ${o.ref}) ما اكتمل الدفع فيه. إذا واجهتك مشكلة أو عندك سؤال، رد علينا هني ونساعدك.`, `Hi ${first}, this is AVENOIR. Your gift order for the ${m} (${o.ref}) wasn't completed. If anything went wrong or you have a question, just reply here.`],
-      preparing: [`هلا ${first}، معك AVENOIR. استلمنا طلب الهدية ${o.ref} (ساعة ${m}) وبدينا نجهزها${o.gift_wrap ? ' ونغلفها' : ''}${o.gift_hide_price ? '، وما بنحط أي سعر أو فاتورة داخل الطرد' : ''}. بنبلغك أول ما تنشحن.`, `Hi ${first}, this is AVENOIR. We've received your gift order ${o.ref} for the ${m} and started preparing it${o.gift_wrap ? ' and wrapping it' : ''}${o.gift_hide_price ? ', with no price or invoice in the parcel' : ''}. We'll let you know when it ships.`],
-      shipped: [`هلا ${first}، الهدية (طلب ${o.ref}) انشحنت${o.courier ? ' مع ' + o.courier : ''}.${o.tracking_no ? ' رقم التتبع: ' + o.tracking_no : ''} أي سؤال رد علينا هني.`, `Hi ${first}, your gift (order ${o.ref}) has shipped${o.courier ? ' with ' + o.courier : ''}.${o.tracking_no ? ' Tracking number: ' + o.tracking_no : ''} Reply here with any questions.`],
-      delivered: [`هلا ${first}، الهدية وصلت 🤍 نتمنى إنها عجبت اللي أهديته إياها. شكراً إنك اخترت AVENOIR.`, `Hi ${first}, your gift has been delivered 🤍 We hope they love it. Thank you for choosing AVENOIR.`],
+      preparing: [`يا هلا ${first}، معاك فريق AVENOIR.\n\nفي حد كنت على باله، وحب يفرّحك بشي اختاره لك. بدينا نجهّز مفاجأتك، وبنخبرك أول ما تطلع في الطريق.\n\nأما شو اللي داخل الصندوق… بنخلي هاللحظة لك.`, `Hello ${first}, this is the AVENOIR team.\n\nSomeone has been thinking of you, and wanted to make you smile with something they chose for you. We've started preparing your surprise, and we'll let you know as soon as it's on its way.\n\nAs for what's inside the box… we'll leave that moment to you.`],
+      shipped: [`يا هلا ${first}، مفاجأتك طلعت في الطريق${o.courier ? ' مع ' + o.courier : ''}.${o.tracking_no ? ' رقم التتبع: ' + o.tracking_no : ''}\n\nخلك قريب… قربت اللحظة.`, `Hello ${first}, your surprise is on its way${o.courier ? ' with ' + o.courier : ''}.${o.tracking_no ? ' Tracking number: ' + o.tracking_no : ''}\n\nStay close… the moment is near.`],
+      delivered: [`يا هلا ${first}، نتمنى المفاجأة رسمت على ويهك ابتسامة 🤍\n\nمعاك فريق AVENOIR، ولو احتجت أي شي في الساعة، رد علينا هني.`, `Hello ${first}, we hope the surprise made you smile 🤍\n\nThis is the AVENOIR team. If you ever need anything with your watch, just reply here.`],
     }[kind];
     const U = G || T;
     return intl ? U[0] + '\n\n' + U[1] : U[0];
@@ -586,7 +586,7 @@ body.printing{overflow:hidden}
     B.push(el('div', { className: 'card' }, [el('h2', { textContent: 'الشحن' }), el('div', { className: 'grid2' }, [courier, trk]), el('div', { className: 'acts' }, [saveShip])]));
 
     // messages
-    const msgs = [['unpaid', 'متابعة الدفع', !isPaid(o)], ['preparing', 'بدينا نجهز طلبك', isPaid(o)], ['shipped', 'انشحن طلبك', isPaid(o)], ['delivered', 'شكراً + اطلب صورة', isPaid(o)]].filter(x => x[2] && phone);
+    const msgs = [['unpaid', 'متابعة الدفع', !isPaid(o)], ['preparing', isGift(o) ? 'بدينا نجهز المفاجأة' : 'بدينا نجهز طلبك', isPaid(o)], ['shipped', isGift(o) ? 'المفاجأة في الطريق' : 'انشحن طلبك', isPaid(o)], ['delivered', isGift(o) ? 'وصلت المفاجأة' : 'شكراً + اطلب صورة', isPaid(o)]].filter(x => x[2] && phone);
     if (msgs.length) B.push(el('div', { className: 'card' }, [el('h2', { textContent: 'رسالة واتساب جاهزة' }), el('p', { className: 'muted', style: 'margin-top:-6px', textContent: 'يفتح واتساب والرسالة مكتوبة، وأنت اللي ترسل.' }), el('div', { className: 'acts' }, msgs.map(([k, t]) => link(t, waLink(o, k), 'soft')))]));
 
     // note + manual status
